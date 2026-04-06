@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Copy Box with Tabs</title>
+
+<style>
+
+
+.code-wrapper{
+  position:relative;
+  width:90%;
+  max-width:700px;
+  background:#111827;
+  border-radius:10px;
+  padding:20px;
+  box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.tabs{
+  display:flex;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.tab-btn{
+  background:#1f2937;
+  color:#fff;
+  border:none;
+  padding:6px 12px;
+  border-radius:5px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.tab-btn.active{
+  background:#00ffcc;
+  color:#000;
+}
+
+pre{
+  color:#00ffcc;
+  font-size:14px;
+  margin:0;
+  overflow-x:auto;
+  display:none;
+}
+
+pre.active{
+  display:block;
+}
+
+.copy-btn{
+  position:absolute;
+  top:15px;
+  right:15px;
+  background:#00ffcc;
+  color:#000;
+  border:none;
+  padding:6px 12px;
+  font-size:13px;
+  border-radius:5px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.copy-btn:hover{
+  background:#00ccaa;
+}
+</style>
+</head>
+<body>
+
+<div class="code-wrapper">
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showCode('html')">HTML</button>
+  <button class="tab-btn" onclick="showCode('css')">CSS</button>
+  <button class="tab-btn" onclick="showCode('js')">JS</button>
+</div>
+
+<button class="copy-btn" onclick="copyCode()">Copy</button>
+
+<pre id="html" class="active">
+&lt;button class="morph-btn"&gt;
+  &lt;span class="btn-fill"&gt;&lt;/span&gt;
+  &lt;span class="btn-text"&gt;Launch&lt;/span&gt;
+&lt;/button&gt;
+</pre>
+
+<pre id="css">
+.morph-btn{
+  padding:10px 20px;
+  border:none;
+  background:#00ffcc;
+  cursor:pointer;
+}
+</pre>
+
+<pre id="js">
+function example(){
+  console.log("Hello World");
+}
+</pre>
+
+</div>
+
+<script>
+function showCode(type){
+  document.querySelectorAll('pre').forEach(p=>p.classList.remove('active'));
+  document.getElementById(type).classList.add('active');
+
+  document.querySelectorAll('.tab-btn').forEach(btn=>btn.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+function copyCode(){
+  const activeCode = document.querySelector('pre.active').innerText;
+  navigator.clipboard.writeText(activeCode);
+
+  const btn = document.querySelector(".copy-btn");
+  btn.innerText = "Copied!";
+
+  setTimeout(()=>{
+    btn.innerText = "Copy";
+  },2000);
+}
+</script>
+
+</body>
+</html>
